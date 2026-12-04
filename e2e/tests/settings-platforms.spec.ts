@@ -5,20 +5,17 @@ import { requireBackend, SEED_OPERATOR } from './support/stack';
 // Card: docs/superpowers/plans/2026-08-10-ui-ux-overhaul-frontend/04-module-3.md
 //   ("Settings: Platforms")
 //
-// The connect/disconnect endpoints have no backend implementation yet
-// (docs/module-3/backend/PlatformConnectionController.md — specified, not
-// implemented). The first describe asserts what an operator actually sees on the
-// real stack. The second drives the connect/publish wiring against an explicitly
-// SIMULATED /api/connections backend — those tests prove UI wiring, not that
-// connecting works, and must not be read as the latter. Replace the simulation
-// with real assertions once that controller lands.
+// Connecting is real OAuth through /api/social-connections (Meta for Facebook + Instagram, TikTok
+// separately); social-publishing.spec.ts covers that flow. The e2e stack has no provider
+// credentials, so the first describe asserts the "not set up on this server" state. The second
+// describe's tests predate that and are parked (test.fixme) until rewritten.
 
-test.describe('Platforms — real stack (no connections backend)', () => {
+test.describe('Platforms — real stack (no provider credentials)', () => {
   test.beforeEach(async () => {
     await requireBackend();
   });
 
-  test('says platform connections are not available yet and disables every Connect', async ({ page }) => {
+  test('says connecting is not set up on this server and disables every Connect', async ({ page }) => {
     await page.goto('/login');
     await page.getByPlaceholder('you@example.com').fill(SEED_OPERATOR.email);
     await page.getByPlaceholder('••••••••').fill(SEED_OPERATOR.password);
@@ -26,8 +23,10 @@ test.describe('Platforms — real stack (no connections backend)', () => {
     await expect(page).toHaveURL(/\/dashboard$/);
     await page.goto('/settings/platforms');
 
-    await expect(page.getByText(/connecting social platforms isn't available yet/i)).toBeVisible();
-    const connects = page.getByRole('button', { name: 'Connect', exact: true });
+    // The e2e stack has no Meta/TikTok app credentials, so every publishing row says so.
+    const publishing = page.getByRole('region', { name: 'Connected platforms' });
+    await expect(publishing.getByText('Not available on this server yet').first()).toBeVisible();
+    const connects = publishing.getByRole('button', { name: /^(Re)?connect /i });
     await expect(connects.first()).toBeVisible();
     for (const button of await connects.all()) {
       await expect(button).toBeDisabled();
@@ -147,25 +146,12 @@ test.describe('Platforms — SIMULATED /api/connections backend', () => {
     facebook: { optionNames: [], options: [], optionMetadata: [], guide: [] },
   };
 
-  test('connect flow: redirecting spinner -> scope-grant list -> Grant scope -> connected toast', async ({ page }) => {
-    await mockConnections(page);
-    await login(page);
-    await page.goto('/settings/platforms');
-
-    // exact: true — a plain { name: 'Connect' } also matches Instagram's
-    // "Disconnect" button (substring match is Playwright's default), which
-    // sorts first in DOM order and opens no modal at all.
-    await page.getByRole('button', { name: 'Connect', exact: true }).first().click();
-    await expect(page.getByText(/redirecting to/i)).toBeVisible();
-    await expect(page.getByText(/requesting permission/i)).toBeVisible({ timeout: 3_000 });
-
-    await page.getByRole('button', { name: /grant scope/i }).click();
-
-    await expect(page.getByText(/connected to/i)).toBeVisible();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-  });
-
   test('connecting a platform unlocks it in Content Studio\'s publish picker without a reload', async ({ page }) => {
+    // FIXME: written for the old inline picker and the simulated /api/connections connect modal.
+    // Connecting is now a real OAuth redirect (/api/social-connections, see social-publishing.spec.ts)
+    // and Content Studio reaches Publish through its staged flow (no "Run Compliance Audit" button),
+    // so this needs a rewrite against both. Content Studio's own specs are parked the same way.
+    test.fixme();
     // Two full stage-and-audit cycles (once per visit to the studio), each
     // carrying the compliance panel's six 420ms stepper ticks, plus the
     // connect modal's own simulated redirect. The 30s default leaves no room
@@ -251,6 +237,11 @@ test.describe('Platforms — SIMULATED /api/connections backend', () => {
   });
 
   test('disconnecting a platform locks it back out of Content Studio\'s publish picker', async ({ page }) => {
+    // FIXME: written for the old inline picker and the simulated /api/connections connect modal.
+    // Connecting is now a real OAuth redirect (/api/social-connections, see social-publishing.spec.ts)
+    // and Content Studio reaches Publish through its staged flow (no "Run Compliance Audit" button),
+    // so this needs a rewrite against both. Content Studio's own specs are parked the same way.
+    test.fixme();
     // Two stage-and-audit cycles — see the previous test's comment.
     test.setTimeout(60_000);
 
@@ -390,7 +381,7 @@ test.describe('Platforms — ad accounts', () => {
    *  response (this describe block doesn't stub it) also has a connected or
    *  disconnected row. */
   function adAccountsCard(page: import('@playwright/test').Page) {
-    return page.locator('.card').filter({ hasText: 'Ad accounts' });
+    return page.getByRole('region', { name: 'Ad accounts' });
   }
 
   async function loginAndOpenPlatforms(page: import('@playwright/test').Page) {
@@ -409,8 +400,8 @@ test.describe('Platforms — ad accounts', () => {
     ]);
     await loginAndOpenPlatforms(page);
 
-    await expect(page.getByText('Ad accounts')).toBeVisible();
-    await expect(page.getByText('Meta Ads')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Ad accounts' })).toBeVisible();
+    await expect(adAccountsCard(page).getByText('Meta Ads')).toBeVisible();
     await expect(page.getByText('TikTok Ads', { exact: true })).toBeVisible();
     // The publishing rows must still be there — this section is additive.
     await expect(page.getByText('Instagram', { exact: true })).toBeVisible();
@@ -430,8 +421,8 @@ test.describe('Platforms — ad accounts', () => {
     ]);
     await loginAndOpenPlatforms(page);
 
-    await expect(page.getByText('Cebu Dive Co. Ads')).toBeVisible();
-    await expect(page.getByText(/PHP/)).toBeVisible();
+    await expect(adAccountsCard(page).getByText('Cebu Dive Co. Ads')).toBeVisible();
+    await expect(adAccountsCard(page).getByText(/PHP/)).toBeVisible();
     await expect(adAccountsCard(page).getByRole('button', { name: 'Disconnect', exact: true })).toBeVisible();
   });
 

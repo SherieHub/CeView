@@ -59,8 +59,10 @@ export async function mockModule2Api(page: Page, options: { initiallyEmpty?: boo
 /** Lets the hand-off assertion cross from the auth-bypassing preview to /content. */
 export async function seedAuthenticatedContentRoute(page: Page) {
   await page.addInitScript(() => {
-    localStorage.setItem('ceview.auth', JSON.stringify({ accessToken: 'e2e-token', profileCompleted: true }));
+    localStorage.setItem('ceview.auth', JSON.stringify({ accessToken: 'e2e-token', profileCompleted: true, emailVerified: true }));
   });
+  // The token is fake: any API call left unstubbed would 401 and sign the session out to "/".
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await page.route('**/api/business-profile', route => route.fulfill({
     json: {
       businessProfileId: '00000000-0000-0000-0000-000000000001', businessName: 'E2E Resort',

@@ -103,6 +103,8 @@ export default function SaveDraftButton({
   canSave: boolean;
   className?: string;
 }) {
+  // An edit made while the "Saved ✓" feedback is still showing makes that feedback stale.
+  if (state === 'saved' && mode === 'update') state = 'idle';
   const saving = state === 'saving';
   const clean = mode === 'clean' && state !== 'error' && state !== 'limit';
   const note = noteFor(state, outcome);

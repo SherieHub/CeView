@@ -22,6 +22,9 @@ async function mockAuthenticatedShell(page: Page) {
 }
 
 const mainNav = (page: Page) => page.getByRole('navigation', { name: 'Main', exact: true });
+// A nav item's accessible name can carry a badge after the label ("Dashboard 1 unread alerts").
+const navItem = (page: Page, label: string) =>
+  mainNav(page).getByRole('button', { name: new RegExp(`^${label}(\\s|$)`) });
 
 test.describe('Shell & Routing - public routes', () => {
   test('unauthenticated visit to /login shows the login page, not the app', async ({ page }) => {
@@ -50,10 +53,10 @@ test.describe('Shell & Routing - live backend', () => {
     await page.getByRole('textbox', { name: 'Email', exact: true }).fill(SEED_OPERATOR.email);
     await page.getByLabel('Password', { exact: true }).fill(SEED_OPERATOR.password);
     const loginResponse = page.waitForResponse(response => response.url().endsWith('/api/auth/login') && response.request().method() === 'POST');
-    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     expect((await loginResponse).status()).toBe(200);
-    await expect(mainNav(page).getByRole('button', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page');
-    await mainNav(page).getByRole('button', { name: 'Performance', exact: true }).click();
+    await expect(navItem(page, 'Dashboard')).toHaveAttribute('aria-current', 'page');
+    await navItem(page, 'Performance').click();
     await expect(page).toHaveURL(/\/performance$/);
     await expect(page.getByRole('heading', { name: 'Log campaign performance' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Dismiss', exact: true })).toHaveCount(0);
@@ -75,13 +78,13 @@ test.describe('Shell & Routing - router and overlay stack (mocked API)', () => {
     ];
     for (const route of routes) {
       await page.goto(route.path);
-      await expect(mainNav(page).getByRole('button', { name: route.label, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(navItem(page, route.label)).toHaveAttribute('aria-current', 'page');
     }
     await page.evaluate(() => { (window as any).__noReload = true; });
     for (const route of routes) {
-      await mainNav(page).getByRole('button', { name: route.label, exact: true }).click();
+      await navItem(page, route.label).click();
       await expect(page).toHaveURL(new RegExp(`${route.path}$`));
-      await expect(mainNav(page).getByRole('button', { name: route.label, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(navItem(page, route.label)).toHaveAttribute('aria-current', 'page');
       expect(await page.evaluate(() => (window as any).__noReload)).toBe(true);
     }
   });
@@ -89,7 +92,7 @@ test.describe('Shell & Routing - router and overlay stack (mocked API)', () => {
   test('profile guard redirects completed profiles to Dashboard and incomplete profiles to onboarding', async ({ page }) => {
     await page.goto('/onboarding');
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(mainNav(page).getByRole('button', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(navItem(page, 'Dashboard')).toHaveAttribute('aria-current', 'page');
 
     await page.route('**/api/business-profile', route => route.fulfill({ json: { ...PROFILE, uniquenessScore: null } }));
     await page.goto('/dashboard');

@@ -93,7 +93,8 @@ test.describe('End-to-end authenticated journey', () => {
     const marketsPanel = page.locator('section.dash-markets');
     const rankHeading = marketsPanel.getByRole('heading', { name: 'South Korea' });
     await expect(rankHeading).toBeVisible();
-    await expect(marketsPanel).toContainText('Seoul');
+    // The rank card carries the city in its tooltip (dashboard redesign), not its visible text.
+    await expect(marketsPanel.locator('.rank-card').filter({ hasText: 'South Korea' })).toHaveAttribute('title', /^Seoul · /);
     await expect(marketsPanel).not.toContainText('undefined');
     await expect(marketsPanel).not.toContainText('NaN');
 

@@ -101,7 +101,7 @@ describe('forecast store — cached first paint', () => {
     expect(view.result.current.snapshot?.alerts).toHaveLength(2);
 
     await settled(view);
-    expect(view.result.current.snapshot?.alerts).toHaveLength(5);
+    expect(view.result.current.snapshot?.alerts).toHaveLength(MOCK_NOTIFICATIONS.length);
   });
 
   it('writes what it reads back to the cache, keyed by profile', async () => {
@@ -110,7 +110,7 @@ describe('forecast store — cached first paint', () => {
 
     const raw = localStorage.getItem('ceview.forecast.bp-1');
     expect(raw).not.toBeNull();
-    expect(JSON.parse(raw as string).snapshot.alerts).toHaveLength(5);
+    expect(JSON.parse(raw as string).snapshot.alerts).toHaveLength(MOCK_NOTIFICATIONS.length);
   });
 });
 
@@ -120,7 +120,7 @@ describe('forecast store — sync', () => {
     const view = engine();
 
     await waitFor(() => expect(view.result.current.status).toBe('ready'));
-    expect(view.result.current.snapshot?.alerts).toHaveLength(5);
+    expect(view.result.current.snapshot?.alerts).toHaveLength(MOCK_NOTIFICATIONS.length);
     expect(view.result.current.snapshot?.marketsByCategory[CATEGORY]?.length).toBeGreaterThan(0);
     expect(view.result.current.syncing).toBe(true); // still updating behind the data
   });
@@ -162,7 +162,7 @@ describe('forecast store — sync', () => {
     await settled(view);
 
     expect(view.result.current.error).toBeNull();
-    expect(view.result.current.snapshot?.alerts).toHaveLength(5);
+    expect(view.result.current.snapshot?.alerts).toHaveLength(MOCK_NOTIFICATIONS.length);
   });
 
   it('starts a sync only once for concurrent callers', async () => {
@@ -202,7 +202,7 @@ describe('forecast store — failures never blank the screen', () => {
       await view.result.current.reload();
     });
 
-    expect(view.result.current.snapshot?.alerts).toHaveLength(5);
+    expect(view.result.current.snapshot?.alerts).toHaveLength(MOCK_NOTIFICATIONS.length);
     expect(view.result.current.refreshError).not.toBeNull();
     expect(view.result.current.error).toBeNull();
   });
@@ -288,7 +288,7 @@ describe('forecast store — read state and revalidation', () => {
 
     expect(result).toBeNull();
     expect(view.result.current.error).not.toBeNull();
-    expect(view.result.current.snapshot?.alerts).toHaveLength(5);
+    expect(view.result.current.snapshot?.alerts).toHaveLength(MOCK_NOTIFICATIONS.length);
     expect(view.result.current.isRefreshing).toBe(false);
   });
 });

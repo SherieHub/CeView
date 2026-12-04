@@ -92,10 +92,17 @@ test.describe('Email verification', () => {
     await page.goto('/login');
     await page.getByRole('link', { name: 'Forgot password?' }).click();
     await expect(page).toHaveURL(/\/forgot-password$/);
+    // The URL changes before the login form unmounts; filling 'Email' now could hit the
+    // outgoing login field and leave the reset form empty (its `required` then blocks submit).
+    await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible();
     await page.getByLabel('Email').fill(email);
     await page.getByRole('button', { name: 'Send code' }).click();
 
-    await page.getByLabel('Verification code').fill(await latestEmailCode(email));
+    // Read the code only once the reset email has gone out; earlier, the latest code is still
+    // the sign-up verification code.
+    const codeField = page.getByLabel('Verification code');
+    await expect(codeField).toBeVisible();
+    await codeField.fill(await latestEmailCode(email));
     await page.getByLabel('New password').fill('Brand9NewPass');
     await page.getByRole('button', { name: 'Reset password' }).click();
 
