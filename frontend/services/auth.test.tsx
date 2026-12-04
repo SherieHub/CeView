@@ -75,7 +75,7 @@ describe('AuthProvider — Google sign-in / profile completion', () => {
   });
 
   it('ignores a rejected request from an older session after a new login', async () => {
-    saveTokens({ accessToken: 'old-token' });
+    saveTokens({ accessToken: 'old-token', profileCompleted: true });
     (fetch as ReturnType<typeof vi.fn>).mockReturnValue(
       jsonResponse({ token: 'new-token', operatorId: 'op-new', profileCompleted: true }),
     );

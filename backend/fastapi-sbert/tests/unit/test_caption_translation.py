@@ -145,7 +145,7 @@ def test_generation_node_defaults_missing_caption_en(monkeypatch):
 
         def get_model(self):
             def _reply(pv):
-                captured["prompt"] = pv.to_string()
+                captured.setdefault("prompt", pv.to_string())  # the generation call, not the hashtag top-up
                 return AIMessage(content=json.dumps(matrix))
             return RunnableLambda(_reply)
 

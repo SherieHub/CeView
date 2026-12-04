@@ -61,6 +61,9 @@ def transform_captions(
                 "psychological_elements":            v.get("psychological_elements", ""),
                 "creative_tone_atmosphere":          v.get("creative_tone_atmosphere", ""),
                 "algorithmic_platform_architecture": v.get("algorithmic_platform_architecture", ""),
+                # Comma-separated numbers the caption states that the business data
+                # lacks ("" when none) — for the owner to check before publishing.
+                "unsupported_numbers":               v.get("unsupported_numbers", ""),
             })
 
         captions[platform] = {

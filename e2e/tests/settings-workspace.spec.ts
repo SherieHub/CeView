@@ -58,7 +58,7 @@ test.describe('Workspace — SIMULATED backend (/api/workspace/* stubbed)', () =
     await page.getByRole('button', { name: /send invite/i }).click();
 
     // The row and toast appear only after the server accepted the invite.
-    const pendingRow = page.getByRole('listitem').filter({ hasText: 'Hana Kim' });
+    const pendingRow = page.getByRole('row').filter({ hasText: 'Hana Kim' });
     await expect(pendingRow).toBeVisible();
     await expect(pendingRow.getByText('Invite pending')).toBeVisible();
     await expect(page.getByText(/invite sent to hana\.kim@sunsetcove\.ph/i)).toBeVisible();
@@ -77,6 +77,6 @@ test.describe('Workspace — SIMULATED backend (/api/workspace/* stubbed)', () =
 
     await expect(page.getByText(/could not send the invite/i)).toBeVisible();
     await expect(page.getByText(/invite sent to/i)).toHaveCount(0);
-    await expect(page.getByRole('listitem').filter({ hasText: 'Jun' })).toHaveCount(0);
+    await expect(page.getByRole('row').filter({ hasText: 'Jun' })).toHaveCount(0);
   });
 });

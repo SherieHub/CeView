@@ -20,6 +20,7 @@ import { Check, Maximize2, Minimize2 } from 'lucide-react';
 import type { PlatformCaptions } from '../../../types';
 import { CaptionTranslationToggle } from './CaptionTranslationToggle';
 import { useCaptionTranslationSet } from './useCaptionTranslation';
+import { flaggedFigures, UnsupportedFiguresNotice } from './unsupportedFigures';
 
 export interface CaptionOptionGridProps {
   captions: PlatformCaptions;
@@ -125,6 +126,8 @@ export default function CaptionOptionGrid({ captions, platform, selectedIndex, o
                 {translation.displayAt(index)}
               </p>
 
+              <UnsupportedFiguresNotice figures={flaggedFigures(captions.optionMetadata?.[index])} compact />
+
               <div className="cap-card-foot">
                 <CaptionTranslationToggle state={translation.stateAt(index)} label={optionName(index)} />
               </div>
@@ -167,6 +170,7 @@ export default function CaptionOptionGrid({ captions, platform, selectedIndex, o
           <p className="cap-full" lang={translation.stateAt(maximized).showing === 'english' ? 'en' : undefined}>
             {translation.displayAt(maximized)}
           </p>
+          <UnsupportedFiguresNotice figures={flaggedFigures(captions.optionMetadata?.[maximized])} />
           {/* Selecting from the expanded view is the point: having read the
               whole thing, the reader should not have to go back and hunt for
               the card they just read. */}

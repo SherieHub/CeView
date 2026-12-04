@@ -16,6 +16,7 @@ import { CaptionTranslationToggle } from './CaptionTranslationToggle';
 import { useCaptionTranslation } from './useCaptionTranslation';
 import type { AuditState, PublishDraftState } from './contentStudioTypes';
 import MediaPreview from './MediaPreview';
+import { figuresStillIn, UnsupportedFiguresNotice } from './unsupportedFigures';
 
 interface ValidateStageProps {
   draft: PublishDraftState;
@@ -28,6 +29,11 @@ interface ValidateStageProps {
   onManageMedia: () => void;
   /** Below both columns — the ad URL block, when there is one. */
   footer?: ReactNode;
+  /**
+   * Figures the chosen AI option stated that the business profile lacks. Only the
+   * ones still in the (possibly edited) caption are shown.
+   */
+  unsupportedFigures?: string[];
 }
 
 export default function ValidateStage({
@@ -39,6 +45,7 @@ export default function ValidateStage({
   onEditCaption,
   onManageMedia,
   footer,
+  unsupportedFigures = [],
 }: ValidateStageProps) {
   const [mediaOpen, setMediaOpen] = useState(false);
   const caption = draft.caption.trim();
@@ -81,6 +88,7 @@ export default function ValidateStage({
           <p className="val-caption" data-empty={!caption || undefined}>
             {translation.showing === 'english' ? translation.english : caption || 'No caption yet — choose one in Draft.'}
           </p>
+          <UnsupportedFiguresNotice figures={figuresStillIn(unsupportedFigures, caption)} />
         </section>
       </div>
 

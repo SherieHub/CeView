@@ -490,6 +490,12 @@ export interface CaptionMetadata {
   psychological_elements: string;
   creative_tone_atmosphere: string;
   algorithmic_platform_architecture: string;
+  /**
+   * Comma-separated figures the caption states that the business profile does not
+   * contain ("200, 5K"); `''` when there are none. Likely invented, so the owner
+   * checks them before publishing. Absent on older responses and fixtures.
+   */
+  unsupported_numbers?: string;
 }
 
 export interface PlatformCaptions {

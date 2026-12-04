@@ -126,12 +126,10 @@ function parseMedia(raw: unknown): SavedMedia | null {
   const m = raw as Partial<SavedMedia>;
   if (m.kind !== 'image' && m.kind !== 'video') return null;
   if (typeof m.mediaId !== 'string' || !m.mediaId || typeof m.publicUrl !== 'string' || !m.publicUrl) return null;
-  return {
-    kind: m.kind,
-    mediaId: m.mediaId,
-    publicUrl: m.publicUrl,
-    posterDataUrl: typeof m.posterDataUrl === 'string' ? m.posterDataUrl : null,
-  };
+  const media: SavedMedia = { kind: m.kind, mediaId: m.mediaId, publicUrl: m.publicUrl };
+  // Mirror savedMedia(): the poster key exists only when a poster was kept.
+  if (typeof m.posterDataUrl === 'string') media.posterDataUrl = m.posterDataUrl;
+  return media;
 }
 
 function parseAudit(raw: unknown): OmcsAuditResult | null {

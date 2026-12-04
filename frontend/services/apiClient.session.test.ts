@@ -17,7 +17,7 @@ describe('API session rejection', () => {
   });
 
   it.each(['profile', 'media', 'account'] as const)('reports a rejected session for %s requests', async (kind) => {
-    saveTokens({ accessToken: 'rejected-token' });
+    saveTokens({ accessToken: 'rejected-token', profileCompleted: true });
     vi.mocked(fetch).mockResolvedValue(new Response('', { status: 401 }));
     const dispatch = vi.spyOn(window, 'dispatchEvent');
 
@@ -31,7 +31,7 @@ describe('API session rejection', () => {
   });
 
   it('keeps invalid login credentials as a form error', async () => {
-    saveTokens({ accessToken: 'existing-session' });
+    saveTokens({ accessToken: 'existing-session', profileCompleted: true });
     vi.mocked(fetch).mockResolvedValue(new Response('', { status: 401 }));
     const dispatch = vi.spyOn(window, 'dispatchEvent');
 
@@ -41,7 +41,7 @@ describe('API session rejection', () => {
   });
 
   it('does not reject a session on a server failure', async () => {
-    saveTokens({ accessToken: 'valid-token' });
+    saveTokens({ accessToken: 'valid-token', profileCompleted: true });
     vi.mocked(fetch).mockResolvedValue(new Response('', { status: 500 }));
     const dispatch = vi.spyOn(window, 'dispatchEvent');
 

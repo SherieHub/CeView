@@ -20,8 +20,10 @@ export function auditRecommendations(
   if (!captions) return null;
 
   const metadata = selectedOption === null ? undefined : captions.optionMetadata?.[selectedOption];
+  // The figures check is for the operator, not visual guidance — keep it out of the audit.
+  const { unsupported_numbers: _figures, ...guidance } = metadata ?? {};
   const recommendations: Record<string, unknown> = {
-    ...(metadata ?? {}),
+    ...guidance,
     ...(captions.guide?.length ? { visual_guide: captions.guide } : {}),
   };
   return Object.keys(recommendations).length > 0 ? recommendations : null;

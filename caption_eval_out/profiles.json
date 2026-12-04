@@ -1,0 +1,365 @@
+[
+  {
+    "profile_id": "P001",
+    "business_name": "Good Cup Coffee Co",
+    "business_description": "Good Cup Coffee Co is a roastery & café in Cebu City. Offers: coffee beans from top farms in the Philippines & around the world, blends, single origins, and rare lots, Philippine Coffee, Coffee, matcha, and pastries, Cold White, General Coffee Knowledge Foundation Class, and wholesale. Guest experience: guests can learn and refine their brewing skills, follow coffee from cherry to cup: the plant, the processing, the roast, and the brew, pick up the language to taste it with intention, and explore what flavors and stories each coffee has for them. Facilities and features: café, roastery, academy, and wholesale, and The Good Cup Academy.",
+    "business_services": [
+      "coffee beans from top farms in the Philippines & around the world",
+      "blends",
+      "single origins",
+      "and rare lots",
+      "Philippine Coffee",
+      "Coffee",
+      "matcha",
+      "and pastries",
+      "Cold White",
+      "General Coffee Knowledge Foundation Class"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P002",
+    "business_name": "Mat-Mat's Chicharon",
+    "business_description": "Mat-Mat's Chicharon is a chicharon maker in Carcar City. Offers: chicharon (pork cracklings), pasalubong. Guest experience: buy freshly made Carcar chicharon. Facilities and features: stall at the Carcar Rotunda, chicharon fried fresh and sold by the bag.",
+    "business_services": [
+      "chicharon (pork cracklings)",
+      "pasalubong"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P003",
+    "business_name": "The Blue Orchid Resort",
+    "business_description": "The Blue Orchid Resort is a dive resort in Moalboal. Offers: guided dives for all certifications, boat dives, equipment rental, PADI courses from Open Water through Divemaster, complimentary full-face snorkel mask, full-body massages using natural coconut oils and traditional Filipino hilot techniques, sea-view doubles and twins, family rooms and a Honeymoon Suite. Guest experience: guests can step off the beach into the Moalboal sardine run, swim alongside sea turtles through vibrant coral gardens, dive with turtles before breakfast, simply read a book in a hammock, and unwind under the palms after a day of adventure. Facilities and features: PADI-certified dive center, three dedicated dive boats, beach, and private bathtub and terrace.",
+    "business_services": [
+      "guided dives for all certifications",
+      "boat dives",
+      "equipment rental",
+      "PADI courses from Open Water through Divemaster",
+      "complimentary full-face snorkel mask",
+      "full-body massages using natural coconut oils and traditional Filipino hilot techniques",
+      "sea-view doubles and twins",
+      "family rooms and a Honeymoon Suite"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P004",
+    "business_name": "Sugbo Mercado",
+    "business_description": "Sugbo Mercado is a night food market in Cebu City. Offers: food stalls, local and international street food. Guest experience: try many dishes from food stalls at an open-air night market. Facilities and features: open-air food market with many stalls in IT Park.",
+    "business_services": [
+      "food stalls",
+      "local and international street food"
+    ],
+    "market_category": "Urban & City, Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P005",
+    "business_name": "Yap Sandiego Ancestral House",
+    "business_description": "Yap Sandiego Ancestral House is a ancestral house museum in Cebu City. Offers: heritage house tours, antique collections. Guest experience: step inside one of the oldest houses in the Philippines, see antique furniture and artifacts. Facilities and features: 17th-century Chinese merchant house in Parian.",
+    "business_services": [
+      "heritage house tours",
+      "antique collections"
+    ],
+    "market_category": "Cultural & Heritage"
+  },
+  {
+    "profile_id": "P006",
+    "business_name": "Hukad",
+    "business_description": "Hukad is a Filipino restaurant in Cebu City. Offers: classic Filipino favorites and modern Filipino dishes, Pochero, Fish Sinigang, Kinilaw na Isda, Adobong Binisaya, Crispy Pata, Beef Kare-Kare, Hukad Pinakbet, Ngohiong, Ube Cheese Turon and Halo-Halomazing. Guest experience: guests can celebrate Filipino culture and cuisine every day, in a contemporary setting designed for memorable dining experiences. Facilities and features: private events with a dedicated private space, a hearty buffet of comfort Filipino favorites, and complete sound system setup for Birthdays & Anniversaries, Reunions & Get-Togethers, Corporate Events & Meetings, Private Functions & Seminars.",
+    "business_services": [
+      "classic Filipino favorites and modern Filipino dishes",
+      "Pochero",
+      "Fish Sinigang",
+      "Kinilaw na Isda",
+      "Adobong Binisaya",
+      "Crispy Pata",
+      "Beef Kare-Kare",
+      "Hukad Pinakbet",
+      "Ngohiong",
+      "Ube Cheese Turon and Halo-Halomazing"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P007",
+    "business_name": "BE Resort, Mactan",
+    "business_description": "BE Resort, Mactan is a boutique resort in Lapu-Lapu City. Offers: 161 rooms of three tiers, breakfast buffet, contemporary Asian and International dishes, signature boodle feasts and boodle beverages, designer drinks, water sports and adventures like scuba diving, parasailing, kayaking, jet skiing, paddle boating, and wind surfing, and day use offer. Guest experience: guests can bask in the gorgeous tropical sun, breezes, waters, and adventure that Cebu is loved for, explore the seaside beauty and know the rich history of Lapu-Lapu City, splash in a pool or laze on a beach, bounce off the giant slides and rafts of the inflatable playground and land delightfully straight into the water, and enjoy music and live DJs on Saturdays while overlooking the beach. Facilities and features: wide beachfront, infinity pool, kiddie pool, white sand beach peppered with large sun-basking beds and bean bags, inflatable playground, Salt Restaurant, The Deck, game room, board games and billiards, fully resourced gym, 7 wedding venues, and five functions rooms with Zoom-Ready TVs.",
+    "business_services": [
+      "161 rooms of three tiers",
+      "breakfast buffet",
+      "contemporary Asian and International dishes",
+      "signature boodle feasts and boodle beverages",
+      "designer drinks",
+      "water sports and adventures like scuba diving",
+      "parasailing",
+      "kayaking",
+      "jet skiing",
+      "paddle boating"
+    ],
+    "market_category": "Coastal & Island, Cultural & Heritage, Theme Parks / Entertainment, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P008",
+    "business_name": "Lauron Family Shoemaking Workshop",
+    "business_description": "Lauron Family Shoemaking Workshop is a handmade shoemaker in Carcar City. Offers: handmade shoes. Guest experience: see shoes being made by hand. Facilities and features: shoemaking workshop.",
+    "business_services": [
+      "handmade shoes"
+    ],
+    "market_category": "Cultural & Heritage"
+  },
+  {
+    "profile_id": "P009",
+    "business_name": "Sumisid Lodge",
+    "business_description": "Sumisid Lodge is a dive lodge in Moalboal. Offers: accommodation, diving. Guest experience: dive Moalboal reefs from a small lodge. Facilities and features: nine guest rooms.",
+    "business_services": [
+      "accommodation",
+      "diving"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P010",
+    "business_name": "Argao Guilang Tableya",
+    "business_description": "Argao Guilang Tableya is a tableya (native chocolate) maker in Argao. Offers: tableya cacao tablets, native chocolate. Guest experience: buy native tableya for sikwate (hot chocolate). Facilities and features: manufacturing plant in Canbanua, cacao nursery in Talaytay.",
+    "business_services": [
+      "tableya cacao tablets",
+      "native chocolate"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P011",
+    "business_name": "Exit Now",
+    "business_description": "Exit Now is a escape room in Mandaue City. Offers: escape room games. Guest experience: escape a themed room within 45 minutes. Facilities and features: rooms at City Time Square.",
+    "business_services": [
+      "escape room games"
+    ],
+    "market_category": "Theme Parks / Entertainment"
+  },
+  {
+    "profile_id": "P012",
+    "business_name": "Ralfe Gourmet",
+    "business_description": "Ralfe Gourmet is a artisan chocolate boutique in Cebu City. Offers: artisan chocolate and tablea from local cacao. Guest experience: taste chocolate made from Cebu cacao. Facilities and features: chocolate boutique.",
+    "business_services": [
+      "artisan chocolate and tablea from local cacao"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P013",
+    "business_name": "Maya Mexican Restaurant",
+    "business_description": "Maya Mexican Restaurant is a Mexican restaurant in Cebu City. Offers: So-Cal style Mexican food, drinks. Guest experience: enjoy So-Cal style Mexican dishes and drinks. Facilities and features: restaurant at Crossroads, Banilad.",
+    "business_services": [
+      "So-Cal style Mexican food",
+      "drinks"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P014",
+    "business_name": "Mangodlong Rock Resort",
+    "business_description": "Mangodlong Rock Resort is a beach resort in San Francisco. Offers: accommodation. Guest experience: stay by the beach on Camotes. Facilities and features: 10 air-conditioned rooms, outdoor and children's pools, restaurant serving local dishes.",
+    "business_services": [
+      "accommodation"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P015",
+    "business_name": "GT Seaside Inn",
+    "business_description": "GT Seaside Inn is a seaside inn in Oslob. Offers: accommodation. Guest experience: stay by the sea in Oslob. Facilities and features: 9 air-conditioned rooms, restaurant, terrace, free WiFi and parking.",
+    "business_services": [
+      "accommodation"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P016",
+    "business_name": "Quo Vadis Dive Resort",
+    "business_description": "Quo Vadis Dive Resort is a scuba diving resort in Moalboal. Offers: PADI Scuba Diving, PADI Snorkelling, Conservation, PADI First Aid - EFR. Guest experience: guests can relax in the beautiful pool or enjoy a massage in the spa, and eat delicious international and Filipino cuisine made with fresh, local ingredients.. Facilities and features: Onsite training pool, Onsite classroom, Retail Shop, Waterfront location, House reef, Dive boat, Onsite accommodation, Food & Drinks.",
+    "business_services": [
+      "PADI Scuba Diving",
+      "PADI Snorkelling",
+      "Conservation",
+      "PADI First Aid - EFR"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P017",
+    "business_name": "Cebu's Ayer Lechon",
+    "business_description": "Cebu's Ayer Lechon is a lechon restaurant in Cebu City. Offers: Cebu lechon, Filipino dishes. Guest experience: enjoy traditional Cebu lechon with family. Facilities and features: restaurant branches.",
+    "business_services": [
+      "Cebu lechon",
+      "Filipino dishes"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P018",
+    "business_name": "Quest Hotel and Conference Center Cebu",
+    "business_description": "Quest Hotel and Conference Center Cebu is a hotel and conference center in Cebu City. Offers: Executive Suite, Junior Suite, Deluxe Room, Premier Deluxe Room, traditional Cebuano and Filipino specialties along with an international selection, breakfast, lunch, dinner, in-room massage, corporate conference, team-building retreat, or formal dinner, and Cebu wedding packages. Guest experience: guests can integrate work and fun, unwind in the amenities, including a spa and a pool with a view of the city, take themselves on a culinary journey at the hotel's Puso Bar and Bistro, enjoy a workout with a view, and soak up the sun, and enjoy a leisurely swim. Facilities and features: fitness center, swimming pool, business center, Puso Bistro & Bar, Live Love Local souvenir shop with locally sourced products, from artisanal crafts to gourmet delicacies, meeting rooms, ballroom and function rooms, and audio visual facilities.",
+    "business_services": [
+      "Executive Suite",
+      "Junior Suite",
+      "Deluxe Room",
+      "Premier Deluxe Room",
+      "traditional Cebuano and Filipino specialties along with an international selection",
+      "breakfast",
+      "lunch",
+      "dinner",
+      "in-room massage",
+      "corporate conference"
+    ],
+    "market_category": "Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P019",
+    "business_name": "Seda Central Bloc Cebu",
+    "business_description": "Seda Central Bloc Cebu is a hotel in Cebu City. Offers: short-term stays and serviced residences, Standard Room, Studio Room with Kitchenette, One-Bedroom, Two-Bedroom and Three-Bedroom with Kitchenette and Living Area, international favorites and Cebuano specialties, Buffet Dining, and meeting rooms and function halls. Guest experience: guests can dine and drink with sweeping city views, take a dip in the rooftop pool on the 17th floor, squeeze in a workout at the 24-hour fitness center, wind down with an in-room massage, and settle in, unwind, and enjoy Cebu City at their own pace. Facilities and features: Misto Restaurant, Straight Up Roof Deck Bar, Grab and Go, Pool Bar, kitchenettes, laundry units, function spaces, and direct access to Ayala Malls Central Bloc.",
+    "business_services": [
+      "short-term stays and serviced residences",
+      "Standard Room",
+      "Studio Room with Kitchenette",
+      "One-Bedroom",
+      "Two-Bedroom and Three-Bedroom with Kitchenette and Living Area",
+      "international favorites and Cebuano specialties",
+      "Buffet Dining",
+      "and meeting rooms and function halls"
+    ],
+    "market_category": "Urban & City, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P020",
+    "business_name": "The New Susing's Guitar",
+    "business_description": "The New Susing's Guitar is a guitar maker in Lapu-Lapu City. Offers: guitars, ukuleles, bandurrias, string instruments. Guest experience: shop for handcrafted string instruments, see Lapu-Lapu's guitar-making tradition. Facilities and features: guitar shop in Lapu-Lapu City.",
+    "business_services": [
+      "guitars",
+      "ukuleles",
+      "bandurrias",
+      "string instruments"
+    ],
+    "market_category": "Cultural & Heritage"
+  },
+  {
+    "profile_id": "P021",
+    "business_name": "Galerie Inatu",
+    "business_description": "Galerie Inatu is a documentary photography gallery in Cebu City. Offers: photography exhibits, creative pop-ups. Guest experience: view documentary photography, join creative pop-ups. Facilities and features: gallery inside Atua Midtown.",
+    "business_services": [
+      "photography exhibits",
+      "creative pop-ups"
+    ],
+    "market_category": "Cultural & Heritage"
+  },
+  {
+    "profile_id": "P022",
+    "business_name": "Blu Bar & Grill",
+    "business_description": "Blu Bar & Grill is a rooftop restaurant in Cebu City. Offers: hand crafted cocktails and grilled specialities, steaks, Soup, Main Course, Pasta, Dessert, Triple Clam Chowder, Lemon Pepper Norwegian Salmon, Bourbon BBQ Pork Ribs, USDA CAB Tenderloin, USDA CAB Rib Eye, and USDA CAB T-Bone. Guest experience: guests can unwind with hand crafted cocktails and grilled specialities while enjoying panoramic views of Cebu City and beyond, from twilight to moonlight, and dine alfresco or enjoy the stylish indoor setting. Facilities and features: penthouse location, stylish alfresco setting, romantic ambiance, and bars and lounges open to both in-house and non-hotel guests.",
+    "business_services": [
+      "hand crafted cocktails and grilled specialities",
+      "steaks",
+      "Soup",
+      "Main Course",
+      "Pasta",
+      "Dessert",
+      "Triple Clam Chowder",
+      "Lemon Pepper Norwegian Salmon",
+      "Bourbon BBQ Pork Ribs",
+      "USDA CAB Tenderloin"
+    ],
+    "market_category": "Urban & City, Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P023",
+    "business_name": "Cebu White Sands Resort and Spa",
+    "business_description": "Cebu White Sands Resort and Spa is a beach resort in Lapu-Lapu City. Offers: beach resort accommodation, spa. Guest experience: relax on Mactan's east coast, unwind at the spa. Facilities and features: 86 guest rooms across 3 wings, spa.",
+    "business_services": [
+      "beach resort accommodation",
+      "spa"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P024",
+    "business_name": "Tablea Chocolate Cafe",
+    "business_description": "Tablea Chocolate Cafe is a chocolate-themed cafe in Cebu City. Offers: tablea hot chocolate, chocolate desserts, cafe meals. Guest experience: enjoy Filipino-style hot chocolate and desserts. Facilities and features: cafe.",
+    "business_services": [
+      "tablea hot chocolate",
+      "chocolate desserts",
+      "cafe meals"
+    ],
+    "market_category": "Culinary & Gastronomy"
+  },
+  {
+    "profile_id": "P025",
+    "business_name": "Casa Gorordo Museum",
+    "business_description": "Casa Gorordo Museum is a house museum in Cebu City. Offers: house museum tours, guided tours, heritage events. Guest experience: tour a restored 19th-century house, learn about Cebuano life in the 19th and early 20th centuries. Facilities and features: restored Filipino-Spanish ancestral house in Parian.",
+    "business_services": [
+      "house museum tours",
+      "guided tours",
+      "heritage events"
+    ],
+    "market_category": "Cultural & Heritage"
+  },
+  {
+    "profile_id": "P026",
+    "business_name": "150 Peakway Mountain Resort",
+    "business_description": "150 Peakway Mountain Resort is a mountain retreat in Dalaguete. Offers: Pool Villa, Dome Suites, Glamping Domes, Cabin Suites, Mountain Suites, Tram tour, Monkey Tour, Tumalog Falls, Binalayan Falls, Whales Shark Watching, Sumilon, Alegria Canyoneering, Kawasan Canyoneering, Moalboal Sardines Run, Kawasan Falls, body massages, Firepit S'mores and Outdoor Cinema, candlelight dinner setup, events or wedding. Guest experience: guests can dive into relaxation at our refreshing pool, Soak in blissful tranquility in our luxurious stone Jacuzzi, Gather around the cozy campfire for movie and smore nights, Enjoy elevated glamping, and Embark on exciting adventures with our curated guided tours. Facilities and features: on-site restaurant, café, and bar, sauna retreat, Karaoke Room, tram, Own Fireplace, Exclusive Villa Pool, outdoor jacuzzi, outdoor lounge, and outdoor dining area.",
+    "business_services": [
+      "Pool Villa",
+      "Dome Suites",
+      "Glamping Domes",
+      "Cabin Suites",
+      "Mountain Suites",
+      "Tram tour",
+      "Monkey Tour",
+      "Tumalog Falls",
+      "Binalayan Falls",
+      "Whales Shark Watching"
+    ],
+    "market_category": "Adventure & Nature, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P027",
+    "business_name": "Sirao Pictorial Garden",
+    "business_description": "Sirao Pictorial Garden is a flower garden in Cebu City. Offers: flower garden entrance, photo spots, camping. Guest experience: photograph celosia flower fields, enjoy the cool mountain air of Sirao. Facilities and features: celosia flower fields, themed photo spots.",
+    "business_services": [
+      "flower garden entrance",
+      "photo spots",
+      "camping"
+    ],
+    "market_category": "Adventure & Nature, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P028",
+    "business_name": "Pining Garden Resorts",
+    "business_description": "Pining Garden Resorts is a mountain garden resort in Danao City. Offers: garden entrance, swimming, bahay kubo stays. Guest experience: swim in the mountain garden, relax in fresh mountain air. Facilities and features: botanical gardens, swimming pool, bahay kubo.",
+    "business_services": [
+      "garden entrance",
+      "swimming",
+      "bahay kubo stays"
+    ],
+    "market_category": "Adventure & Nature, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P029",
+    "business_name": "Mangodlong Paradise Beach Resort",
+    "business_description": "Mangodlong Paradise Beach Resort is a beach resort in San Francisco. Offers: accommodation. Guest experience: swim at the private beach and pool. Facilities and features: private beach, swimming pool, ocean view.",
+    "business_services": [
+      "accommodation"
+    ],
+    "market_category": "Coastal & Island, Accommodation & Staycation"
+  },
+  {
+    "profile_id": "P030",
+    "business_name": "Play Hive Cebu",
+    "business_description": "Play Hive Cebu is a indoor playground in Cebu City. Offers: indoor play, kids' birthday and event hosting, paint-and-play. Guest experience: let kids play in an aesthetic indoor playground, celebrate birthdays. Facilities and features: indoor playground, party and event space.",
+    "business_services": [
+      "indoor play",
+      "kids' birthday and event hosting",
+      "paint-and-play"
+    ],
+    "market_category": "Theme Parks / Entertainment"
+  }
+]
