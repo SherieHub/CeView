@@ -13,13 +13,22 @@ returned — callers must surface the error to the operator.
 """
 from __future__ import annotations
 
+import json
 import logging
 
 from langchain_core.output_parsers import JsonOutputParser  # type: ignore[import]
 
 from app import errors
+from app.agents.creative_director_agent.postprocess import (
+    HASHTAG_RANGE,
+    clean_option,
+    count_hashtags,
+    merge_topup,
+    unsupported_numbers,
+)
 from app.agents.creative_director_agent.prompts import (
     caption_generation_prompt,
+    hashtag_topup_prompt,
     service_analysis_prompt,
 )
 from app.agents.creative_director_agent.state import SocialAgentState
@@ -164,6 +173,7 @@ def generate_platform_captions(state: SocialAgentState) -> dict:
                 if isinstance(opt, dict) and not isinstance(opt.get("caption_en"), str):
                     opt["caption_en"] = ""
 
+        _enforce_platform_rules(matrix, llm, invoke_data)
         return {"final_captions": matrix, "source": "groq"}
 
     except (RuntimeError, ValueError):
@@ -175,3 +185,74 @@ def generate_platform_captions(state: SocialAgentState) -> dict:
             exc,
         )
         raise RuntimeError(errors.MOD31_CAPTION_AGENT_FAILED) from exc
+
+
+def _enforce_platform_rules(matrix: dict, llm, invoke_data: dict) -> None:
+    """Strip invented URLs, cap hashtags, top up captions short of the minimum,
+    and flag numbers the business data does not support.
+
+    The top-up is one small LLM call covering every short caption, made only when
+    one is short. It is best-effort: if it fails, the captions are kept as they are.
+    """
+    short: dict[str, tuple[str, dict, int]] = {}
+    for platform in ("facebook", "instagram", "tiktok"):
+        for i, opt in enumerate(matrix.get(platform) or []):
+            if not isinstance(opt, dict):
+                continue
+            needed = clean_option(opt, platform, invoke_data.get("target_market", ""))
+            if needed:
+                short[f"{platform}-{i + 1}"] = (platform, opt, needed)
+    if short:
+        _top_up_hashtags(short, llm, invoke_data)
+    _flag_unsupported_numbers(matrix, invoke_data)
+
+
+def _fact_source(invoke_data: dict) -> str:
+    """Everything a caption may state as fact: the business's own data, plus the
+    forecast context (surge dates and figures the caption may cite about the market)."""
+    keys = ("business_name", "business_description", "business_uvp", "business_services",
+            "relevant_priority_services", "extra_additional_services", "market_category",
+            "forecast_context")
+    return "\n".join(str(invoke_data.get(k) or "") for k in keys)
+
+
+def _flag_unsupported_numbers(matrix: dict, invoke_data: dict) -> None:
+    """Record, per option, numbers the caption states that the business data lacks.
+
+    Flagged rather than removed: the owner reviews them in Content Studio.
+    """
+    source = _fact_source(invoke_data)
+    for platform in ("facebook", "instagram", "tiktok"):
+        for i, opt in enumerate(matrix.get(platform) or []):
+            if not isinstance(opt, dict):
+                continue
+            found = unsupported_numbers(opt.get("caption") or "", source)
+            opt["unsupported_numbers"] = ", ".join(found)
+            if found:
+                logger.warning("caption_agent: %s-%d states unsupported numbers: %s",
+                               platform, i + 1, opt["unsupported_numbers"])
+
+
+def _top_up_hashtags(short: dict, llm, invoke_data: dict) -> None:
+    """One small LLM call adding hashtags to every caption short of the minimum."""
+    items = [{"id": key, "platform": platform, "needed": needed, "caption": opt["caption"]}
+             for key, (platform, opt, needed) in short.items()]
+    try:
+        reply = (hashtag_topup_prompt | llm | JsonOutputParser()).invoke({
+            "target_market":    invoke_data.get("target_market", ""),
+            "caption_language": invoke_data.get("caption_language", ""),
+            "items":            json.dumps(items, ensure_ascii=False),
+        })
+        results = reply.get("items", []) if isinstance(reply, dict) else []
+        for res in results:
+            if not isinstance(res, dict) or res.get("id") not in short:
+                continue
+            platform, opt, _ = short[res["id"]]
+            merge_topup(opt, platform, res.get("hashtags") or [], res.get("meanings") or [])
+    except Exception as exc:  # never fail generation over hashtags
+        logger.warning("caption_agent.hashtag_topup failed: %s", exc)
+
+    for key, (platform, opt, _) in short.items():
+        lo, _hi = HASHTAG_RANGE[platform]
+        if count_hashtags(opt["caption"]) < lo:
+            logger.warning("caption_agent: %s still below %d hashtags after top-up", key, lo)

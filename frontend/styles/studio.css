@@ -1477,6 +1477,18 @@
     margin-top: 6px;
   }
   .app-wrap .studio-screen #studio-step-draft .cap-card-foot:empty { display: none; }
+  /* Figures the caption states that the profile lacks (unsupportedFigures.tsx). */
+  .studio-screen .banner--compact {
+    gap: 6px;
+    margin-top: 6px;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+  .studio-screen .banner--compact > svg { width: 13px; height: 13px; margin-top: 1px; }
+  .studio-screen .cap-expanded .banner--warn,
+  .studio-screen .val-box .banner--warn { margin-top: 10px; font-size: .8125rem; }
   .app-wrap .studio-screen #studio-step-draft .cap-head-act .chip { display: none; }
   .app-wrap .studio-screen #studio-step-draft .cap-zoom { width: 24px; height: 24px; background: #fff; }
   .app-wrap .studio-screen #studio-step-draft .cap-body { padding-right: 8px; white-space: normal; }

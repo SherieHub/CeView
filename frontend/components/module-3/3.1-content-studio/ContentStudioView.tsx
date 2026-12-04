@@ -27,6 +27,7 @@ import AdPlannerDrawer from './AdPlannerDrawer';
 import AdUrlBlock from './AdUrlBlock';
 import AttachStage from './AttachStage';
 import ValidateStage from './ValidateStage';
+import { flaggedFigures } from './unsupportedFigures';
 import { MOCK_GENERATION_MS, slidesFromCaption } from './captionShots';
 import type { ShotsState } from './captionShots';
 import CampaignBriefDrawer from './CampaignBriefDrawer';
@@ -544,6 +545,13 @@ export default function ContentStudioView({ initialDraft, initialPosts, initialS
     [content, activePlatform, selectedOption],
   );
 
+  // Figures the staged AI option stated that the profile lacks; ValidateStage shows
+  // the ones still in the caption so the operator confirms them before publishing.
+  const unsupportedFigures = useMemo(
+    () => flaggedFigures(selectedOption === null ? undefined : content?.captions[activePlatform]?.optionMetadata?.[selectedOption]),
+    [content, activePlatform, selectedOption],
+  );
+
   // Reveals the Publish button. Platform choice and the authorisation tick are
   // the modal's job now, so they gate "Confirm & Publish" in there rather than
   // the button that opens it.
@@ -722,6 +730,7 @@ export default function ContentStudioView({ initialDraft, initialPosts, initialS
             onEditCaption={() => setQpStep('draft')}
             onManageMedia={() => setQpStep('attach')}
             footer={<AdUrlBlock link={attributionLink} onLinkChange={setAttributionLink} />}
+            unsupportedFigures={unsupportedFigures}
           />
         }
         // Publish appears only after a passing audit (same rule as before); it

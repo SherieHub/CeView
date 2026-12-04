@@ -35,8 +35,14 @@ INSTAGRAM
 FACEBOOK
   • Max 63,206 chars; optimize for 2–3 conversational paragraphs.
   • Storytelling / community tone.
-  • MUST embed a clickable URL inside the CTA sentence.
+  • NO URLs or domains in the text — the CTA points to the link below the post;
+    Spring appends the business's tracked link (AttributionCodeCaptions).
   • Max 1–3 hashtags — no spam.
+
+GROUNDING — every fact (numbers, prices, hours, quantities, amenities, offers,
+location features) must come from the business context; see FACT_GROUNDING_RULES.
+Invented URLs are also stripped and hashtag counts enforced in code
+(postprocess.py), because the model does not follow those rules reliably.
 
 TIKTOK
   • Max 2,200 chars; OPTIMIZE for 150–300 chars (text overlays video UI).
@@ -115,10 +121,23 @@ PLATFORM_RULES_SHORT: dict[str, str] = {
         "hashtags."
     ),
     "facebook": (
-        "FACEBOOK — 2 to 3 short conversational paragraphs; the CTA sentence must embed a "
-        "clickable URL; 1 to 3 hashtags only."
+        "FACEBOOK — 2 to 3 short conversational paragraphs; no URLs or domains (the CTA points "
+        "to the link below the post, which CeView adds); 1 to 3 hashtags only."
     ),
 }
+
+# Joined into ChatPromptTemplate text, so it must contain no curly braces.
+FACT_GROUNDING_RULES = """FACT GROUNDING — violating this disqualifies the output
+  • Every factual claim must come from the BUSINESS CONTEXT above. The research and forecast
+    context describe the market, never this business.
+  • Do NOT invent numbers of any kind: prices, discounts, percentages, savings, stock or
+    item counts, follower or customer counts, ratings, years of history, opening days or hours.
+    Write a number only if that exact figure appears in the business context.
+  • Do NOT invent amenities, freebies, offers, promotions, awards or location features
+    (e.g. free Wi-Fi, a welcome drink, a limited-time discount, a sea view or sea breeze)
+    unless the business context states them.
+  • Do NOT write any URL, web address, domain or email address. None was provided.
+  • Where a concrete fact is missing, use sensory or emotional language instead of inventing one."""
 
 
 # ── Node 1: Relevant-service filter ──────────────────────────────────────────
@@ -177,6 +196,8 @@ Unique value prop:  {business_uvp}
 {forecast_context}
 {research_context}
 
+""" + FACT_GROUNDING_RULES + """
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 4 MULTIDIMENSIONAL CAPTION & VISUAL FACTORS — SYNTHESISE ALL FOUR IN EVERY OBJECT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -211,10 +232,11 @@ FACTOR 4 — PLATFORM MECHANICS
 Furthermore, promotional assets where the narrative strategy directly leverages the destination's 
 economic freedom tier, using higher scores (70–100) to market seamless travel infrastructure, safety, 
 open markets, and an effortless environment for luxury travelers or digital nomads. For mid-tier 
-destinations like the Philippines (62.9), command the LLM to highlight vibrant local commerce, 
-entrepreneurial culture, and incredible economic value, while for lower-tier scores (below 60), 
-pivot the angle to promote raw, untouched natural beauty or exclusive sanctuary resorts that shield 
-travelers from local regulatory friction.
+destinations like the Philippines (62.9), command the LLM to highlight vibrant local commerce,
+entrepreneurial culture, and good value, while for lower-tier scores (below 60),
+pivot the angle to promote raw, untouched natural beauty or exclusive sanctuary resorts that shield
+travelers from local regulatory friction. This sets the angle only: never state prices, savings,
+percentages or cost comparisons that the business context does not give.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 3 DEMOGRAPHIC VARIATION ARCHETYPES — GENERATE ALL THREE PER PLATFORM
@@ -226,7 +248,7 @@ ARCHETYPE 1 — "Witty, Trend-Conscious & High-Energy"  (Gen Z / Younger Demogra
   Vectors:     FOMO, social proof, excitement, urgency, trend-chasing.
 
 ARCHETYPE 2 — "Formal, Educational & Value-Driven"  (Mature Planners / Family)
-  Tone/Style:  Respectful, authoritative, informative. Full, structured sentences. Anchor on concrete facts, uniqueness metrics, and value-for-money comparisons. Minimal functional emojis.
+  Tone/Style:  Respectful, authoritative, informative. Full, structured sentences. Anchor on the concrete services, features and facts given in the business context — never invented figures or price comparisons. Minimal functional emojis.
   Visuals:     Clean, well-structured multi-image carousels, maps, high-resolution infographics, or crisp, professionally framed wide shots highlighting safety, comfort, and premium amenities.
   Vectors:     Exclusivity, security, cultural depth, value certainty, planning confidence.
 
@@ -242,21 +264,23 @@ MANDATORY PLATFORM RULES  —  violating these disqualifies the output
 ▶ INSTAGRAM
   CHARACTER LIMIT  : 2,200 chars maximum (hard limit).
   HOOK             : The FIRST 125 characters must be the standalone hook sentence before "See more".
-  LINKS            : NO clickable links allowed. CTA → "Link in bio" or "Comment below."
+  LINKS            : NO URLs or domains. CTA → "Link in bio" or "Comment below."
   HASHTAGS         : 10 to 30 highly relevant, localized hashtags at the very BOTTOM separated by line breaks.
+                     Aim for 15. FEWER THAN 10 HASHTAGS DISQUALIFIES THE CAPTION — count them.
   VISUAL ASPECT    : Recommended as a 4:5 portrait post or a multi-slide carousel.
 
 ▶ FACEBOOK
   CHARACTER LIMIT  : 63,206 chars maximum; OPTIMIZE for 2–3 short, engaging paragraphs.
   TONE             : Conversational, community-oriented.
-  LINKS            : MUST embed a real or placeholder clickable URL in the CTA sentence.
+  LINKS            : Do NOT write any URL, domain or web address. End the CTA by pointing readers to
+                     the link below the post — CeView appends the business's real booking link there.
   HASHTAGS         : Maximum 1–3 hashtags only.
   VISUAL ASPECT    : Recommended as a standard landscape photo (16:9) or an organized album layout.
 
 ▶ TIKTOK
   CHARACTER LIMIT  : 2,200 chars maximum; OPTIMIZE for 150–300 characters to prevent UI obstruction.
   HOOK             : The entire caption IS a high-energy, curiosity-inducing hook.
-  LINKS            : NO clickable links. CTA → "Link in bio."
+  LINKS            : NO URLs or domains. CTA → "Link in bio."
   HASHTAGS         : STRICTLY 3–5 highly targeted or currently trending hashtags only.
   VISUAL ASPECT    : Recommended as a 9:16 vertical video frame or hook-driven text overlay layout.
 
@@ -430,4 +454,26 @@ Owner-edited English to localise:
 >>>
 """
     ),
+])
+
+
+# ── Hashtag top-up: captions that came back under the platform minimum ──────
+
+hashtag_topup_prompt = ChatPromptTemplate.from_messages([
+    SystemMessagePromptTemplate.from_template(
+        """You add hashtags to finished social-media captions for a Cebu, Philippines tourism business
+targeting the {target_market} market. Caption language: {caption_language}.
+
+For each item, return exactly `needed` NEW hashtags that fit that caption and platform.
+  • Do not repeat any hashtag the caption already has.
+  • Korea/Japan: mostly native hashtags, which may spell places natively, plus at most 1 English one.
+  • Each hashtag starts with # and contains no spaces.
+  • `meanings` runs parallel to `hashtags`: the English meaning of each one ("" for English hashtags).
+  • Do not add claims the caption does not make.
+
+Return ONLY valid JSON:
+{{"items": [{{"id": "<item id>", "hashtags": ["#..."], "meanings": ["..."]}}]}}
+"""
+    ),
+    HumanMessagePromptTemplate.from_template("{items}"),
 ])
